@@ -17,24 +17,25 @@
 ```mermaid
 classDiagram
     class Component {
-        +operation(): string
+        <<interface>>
+        +operation() string
     }
-    
+
     class Leaf {
-        +operation(): string
+        +operation() string
     }
-    
+
     class Composite {
-        +children: ComponentList
-        +add(component: Component): void
-        +remove(component: Component): void
-        +getChild(i: int): Component
-        +operation(): string
+        -children: List~Component~
+        +add(component: Component) void
+        +remove(component: Component) void
+        +getChild(index: int) Component
+        +operation() string
     }
-    
-    Component <|-- Leaf
-    Component <|-- Composite
-    Composite *-- Component "children"
+
+    Component <|.. Leaf
+    Component <|.. Composite
+    Composite "1" *-- "0..*" Component : children
 ```
 
 ### Real-World Problem Scenario
